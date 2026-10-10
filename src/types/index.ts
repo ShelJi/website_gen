@@ -60,3 +60,46 @@ export interface TutorialMetadata {
 export interface Tutorial extends TutorialMetadata {
   sections: TutorialSection[];
 }
+
+// ==========================================
+// Tools JSONDB Schema Types
+// ==========================================
+
+export interface ToolFields {
+  input_types: string[];
+  features: string[];
+  offline: boolean;
+  pricing: 'free' | 'freemium' | 'paid' | string;
+  platforms: string[];
+}
+
+export interface ToolItem {
+  id: string;
+  name: string;
+  description: string;
+  topic: string;
+  ranking: number; // e.g. 1-10
+  tags: string[];
+  notes: string;
+  link: string;
+  fields: ToolFields;
+}
+
+export interface ToolsDataset {
+  schema_version: number;
+  tools: ToolItem[];
+}
+
+export interface ToolsDatasetMetadata {
+  id: string;
+  title: string;
+  description: string;
+  schema_version: number;
+  createdAt: number;
+  updatedAt: number;
+  toolsCount: number;
+}
+
+export interface FullToolsProject extends ToolsDatasetMetadata {
+  tools: ToolItem[];
+}

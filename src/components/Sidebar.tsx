@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
+import Link from 'next/link';
 import { Category, TutorialMetadata } from '@/types';
 import { 
   FolderPlus, 
@@ -15,7 +16,9 @@ import {
   Sparkles, 
   X, 
   FileJson,
-  Edit2
+  Edit2,
+  Database,
+  BookOpen
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -154,6 +157,25 @@ export default function Sidebar({
             Import JSON
           </span>
         </button>
+      </div>
+
+      {/* Cross-navigation switcher */}
+      <div className="px-4 py-2.5 bg-zinc-900/40 border-b border-zinc-800/60 flex items-center justify-between text-xs">
+        <span className="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">Mode Switcher:</span>
+        <div className="flex items-center space-x-1 bg-zinc-950 p-1 rounded-lg border border-zinc-800">
+          <div className="flex items-center space-x-1 px-2.5 py-1 rounded text-[11px] font-bold bg-violet-600 text-white shadow-sm">
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Tutorials</span>
+          </div>
+          <Link
+            href="/tools-builder"
+            className="flex items-center space-x-1 px-2.5 py-1 rounded text-[11px] font-medium text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900 transition-all"
+            title="Switch to Tools JSONDB Builder"
+          >
+            <Database className="w-3.5 h-3.5 text-indigo-400" />
+            <span>Tools JSON</span>
+          </Link>
+        </div>
       </div>
 
       {/* Search and Filters */}
